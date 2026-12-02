@@ -1,0 +1,35 @@
+{
+  "name": "ecomops-agent",
+  "version": "0.1.0",
+  "description": "电商运营智能体：基于《电商运营知识库》的合规体检、客户画像、社群自动化与全自动客服回复，可运行在浏览器、微信/飞书/Telegram 等聊天工具。",
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "build:kb": "python scripts/build_kb.py",
+    "test": "node tests/run_tests.js",
+    "smoke": "node tests/smoke.js"
+  },
+  "keywords": [
+    "ecommerce",
+    "agent",
+    "customer-service",
+    "compliance",
+    "wechat",
+    "feishu",
+    "telegram",
+    "knowledge-base",
+    "llm",
+    "rag"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/ecomops-agent.git"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,13 @@
+services:
+  ecomops:
+    build: .
+    container_name: ecomops-agent
+    ports:
+      - "8787:8787"
+    env_file:
+      - .env
+    environment:
+      STORE_FILE: /app/data/store.json
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
