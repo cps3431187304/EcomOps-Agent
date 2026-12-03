@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>运策 · 电商运营智能体</title>
+<meta name="description" content="基于《电商运营知识库》的合规、客服、社群自动化智能体" />
+<meta name="theme-color" content="#0f6b52" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="运策" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="brand">
+      <div class="brand-mark">运</div>
+      <div class="brand-text">
+        <strong>运策</strong>
+        <span>ECOMMERCE AGENT</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="chat">
+        <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg>
+        <span>对话</span>
+      </button>
+      <button class="nav-item" data-view="compliance">
+        <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>合规体检</span>
+      </button>
+      <button class="nav-item" data-view="profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        <span>客户画像</span>
+      </button>
+      <button class="nav-item" data-view="ops">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        <span>社群运营</span>
+      </button>
+      <button class="nav-item" data-view="tickets">
+        <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4a2 2 0 0 0 0-4Z"/><path d="M12 8v8"/></svg>
+        <span>客诉工单</span>
+      </button>
+      <button class="nav-item" data-view="approvals">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z"/><path d="M12 8v1"/></svg>
+        <span>审批</span>
+      </button>
+      <button class="nav-item" data-view="kb">
+        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+        <span>知识库</span>
+      </button>
+      <button class="nav-item" data-view="connect">
+        <svg viewBox="0 0 24 24"><path d="M9 15 15 9"/><path d="M10 6.5 12 4.5a4 4 0 0 1 5.7 5.7l-2 2"/><path d="M14 17.5 12 19.5a4 4 0 0 1-5.7-5.7l2-2"/></svg>
+        <span>接入</span>
+      </button>
+    </nav>
+
+    <div class="rail-foot">
+      <div class="status" id="statusPill">
+        <span class="dot"></span><span id="statusText">连接中…</span>
+      </div>
+      <div class="rail-note">v0.1.0 · MIT</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="viewTitle">对话</h1>
+        <p id="viewSub">客户原话直接粘进来，我给出可发送的回复与依据。</p>
+      </div>
+      <div class="topbar-meta">
+        <span class="chip" id="chipKb">知识库 V1.0</span>
+        <span class="chip" id="chipMode">离线引擎</span>
+        <span class="chip" id="chipTools">8 个工具</span>
+      </div>
+    </header>
+
+    <div class="views" id="views">
+      <!-- 对话 -->
+      <section class="view active" data-view="chat">
+        <div class="chat-shell">
+          <div class="chat-log" id="chatLog"></div>
+          <div class="chat-suggest" id="chatSuggest"></div>
+          <form class="composer" id="composer">
+            <textarea id="chatInput" rows="1" placeholder="粘贴客户原话，或问：帮我检查这段详情页文案 / 今天社群怎么排"></textarea>
+            <button class="btn primary" type="submit" id="sendBtn">
+              <svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+              <span>发送</span>
+            </button>
+          </form>
+          <div class="composer-hint">
+            <span>Enter 发送 · Shift+Enter 换行</span>
+            <button class="link" id="clearChat">清空会话</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 合规体检 -->
+      <section class="view" data-view="compliance">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>文案体检</h2>
+              <span class="hint">详情页 / 直播口播 / 客服话术</span>
+            </div>
+            <div class="sample-row" id="compSamples"></div>
+            <textarea id="compInput" class="editor" rows="9" placeholder="粘贴要上线的文案，例如：全网最低价，七天美白，买即送，好评返现10元…"></textarea>
+            <div class="panel-actions">
+              <button class="btn primary" id="compRun">开始体检</button>
+              <button class="btn ghost" id="compDemo">载入示例</button>
+            </div>
+            <div class="checklist-mini">
+              <div class="mini-head">月度自查 15 项 <span>点击可标记</span></div>
+              <div id="checklistBox" class="checklist-items"></div>
+            </div>
+          </div>
+          <div class="panel result-panel" id="compResult">
+            <div class="empty">
+              <div class="empty-icon">◍</div>
+              <p>体检结果会显示在这里</p>
+              <span>评分、命中明细、可用的改写版本</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 客户画像 -->
+      <section class="view" data-view="profile">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>画像输入</h2>
+              <span class="hint">字段越少越好用</span>
+            </div>
+            <form id="profileForm" class="form-grid">
+              <label>称呼<input name="name" placeholder="林女士" /></label>
+              <label>城市<input name="city" placeholder="上海" /></label>
+              <label>年消费（元）<input name="annualSpend" type="number" placeholder="12000" value="12000" /></label>
+              <label>客单价（元）<input name="aov" type="number" placeholder="900" value="900" /></label>
+              <label>DISC 性格
+                <select name="disc">
+                  <option value="">未识别</option>
+                  <option value="D">D 支配型</option>
+                  <option value="I">I 影响型</option>
+                  <option value="S">S 稳健型</option>
+                  <option value="C" selected>C 谨慎型</option>
+                </select>
+              </label>
+              <label>生命周期
+                <select name="lifecycle">
+                  <option>新客</option>
+                  <option>首购</option>
+                  <option selected>复购</option>
+                  <option>高价值</option>
+                  <option>沉睡</option>
+                  <option>流失</option>
+                </select>
+              </label>
+              <label class="full">主要顾虑<input name="concerns" placeholder="担心成分不安全 / 怕买贵" /></label>
+              <label class="full">偏好渠道<input name="channel" placeholder="企业微信 + 短信" /></label>
+              <label class="full consent-line">
+                <input type="checkbox" name="consent" id="profileConsent" />
+                <span>已取得客户对「画像与分层推荐」的单独同意（个保法第 14 条；拒绝不影响其正常购物，也不得据此差别定价）</span>
+              </label>
+              <div class="full panel-actions">
+                <button class="btn primary" type="submit">生成画像卡</button>
+                <button class="btn ghost" type="button" id="profileDemo">填入示例</button>
+              </div>
+            </form>
+          </div>
+          <div class="panel result-panel" id="profileResult">
+            <div class="empty">
+              <div class="empty-icon">◍</div>
+              <p>画像卡与运营策略</p>
+              <span>分层、性格、触达节奏、禁忌与边界</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 社群运营 -->
+      <section class="view" data-view="ops">
+        <div class="ops-bar">
+          <div class="ops-date">
+            <label>日期</label>
+            <input type="date" id="opsDate" />
+          </div>
+          <button class="btn primary" id="opsRun">生成今日排期</button>
+          <button class="btn ghost" id="opsCopy">复制排期</button>
+        </div>
+        <div class="grid-2">
+          <div class="panel" id="opsPlan">
+            <div class="empty">
+              <div class="empty-icon">◍</div>
+              <p>今日 SOP 与合规重点</p>
+              <span>选择一个日期后生成</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>一周内容日历</h2>
+              <span class="hint">六分价值 · 三分促销 · 一分互动</span>
+            </div>
+            <div id="weekBox" class="week-box"></div>
+            <div class="panel-head" style="margin-top:18px">
+              <h2>群规模板</h2>
+              <span class="hint">复制即用</span>
+            </div>
+            <div id="tplBox" class="tpl-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 客诉工单 -->
+      <section class="view" data-view="tickets">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>工单分诊</h2>
+              <span class="hint">按 L1—L4 自动定级</span>
+            </div>
+            <textarea id="ticketInput" class="editor" rows="7" placeholder="粘贴投诉内容，例如：收到的面霜按压泵坏了，要求换货，情绪很急…"></textarea>
+            <div class="panel-actions">
+              <button class="btn primary" id="ticketRun">分级并给方案</button>
+              <button class="btn ghost" id="ticketDemo">载入示例</button>
+            </div>
+            <div class="panel-head" style="margin-top:22px">
+              <h2>工单队列</h2>
+              <span class="hint" id="ticketCount">—</span>
+            </div>
+            <div id="ticketList" class="ticket-list"></div>
+          </div>
+          <div class="panel result-panel" id="ticketResult">
+            <div class="empty">
+              <div class="empty-icon">◍</div>
+              <p>分诊结果</p>
+              <span>等级、处理人、时限、授权与首响话术</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 审批：花钱的决策 -->
+      <section class="view" data-view="approvals">
+        <div class="gov-banner">
+          <div class="gov-mark">签</div>
+          <div class="gov-copy">
+            <h2>花钱的决策，必须由人签字</h2>
+            <p>智能体只做建议、算账与拟稿；改价、赔付、投放预算三类动作一律走审批，不自动执行、不对客户承诺金额。</p>
+          </div>
+          <span class="gov-pill" id="govPill">已启用</span>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>发起 / 检测</h2>
+              <span class="hint">粘贴一句话，自动判定</span>
+            </div>
+            <textarea id="apprInput" class="editor" rows="4" placeholder="例如：帮我把这款改价到 59 元 / 给客户补偿 200 元 / 明天加 3000 投放预算"></textarea>
+            <div class="sample-row" id="apprSamples"></div>
+            <div class="panel-actions">
+              <button class="btn primary" id="apprInspect">检测是否需要审批</button>
+              <button class="btn ghost" id="apprPolicy">查看审批规则</button>
+            </div>
+            <div class="panel-head" style="margin-top:22px">
+              <h2>审批队列</h2>
+              <span class="hint" id="apprCount">—</span>
+            </div>
+            <div id="apprList" class="ticket-list"></div>
+          </div>
+          <div class="panel result-panel" id="apprResult">
+            <div class="empty">
+              <div class="empty-icon">◍</div>
+              <p>检测结果</p>
+              <span>三类决策的判定、审批人、时限与风险</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 知识库 -->
+      <section class="view" data-view="kb">
+        <div class="fresh-strip" id="freshStrip"></div>
+        <div class="kb-bar">
+          <input id="kbInput" placeholder="搜索知识库：原价 / 裂变 / DISC / 退货 / 瑞幸…" />
+          <button class="btn primary" id="kbRun">检索</button>
+          <a class="btn ghost" href="/api/kb/export" download>导出 Markdown</a>
+        </div>
+        <div class="grid-2 kb-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>目录</h2>
+              <span class="hint" id="kbCount">58 节</span>
+            </div>
+            <div id="kbSections" class="sections"></div>
+          </div>
+          <div class="panel result-panel" id="kbResults">
+            <div class="empty">
+              <div class="empty-icon">◍</div>
+              <p>检索结果</p>
+              <span>BM25 关键词 + 中文二元组召回，附章节路径</span>
+            </div>
+          </div>
+        </div>
+        <div class="panel fresh-panel" id="freshPanel" hidden>
+          <div class="panel-head">
+            <h2>知识库更新 SOP</h2>
+            <span class="hint">官方源已扫 · 影响已判定 · 物料已改 · 测试已过 · 版本已留痕</span>
+          </div>
+          <div id="sopBox" class="sop-box"></div>
+          <div class="panel-head" style="margin-top:22px">
+            <h2>版本台账</h2>
+            <span class="hint" id="logCount">—</span>
+          </div>
+          <div id="logBox" class="log-box"></div>
+          <div class="panel-head" style="margin-top:22px">
+            <h2>政策原文与监测源</h2>
+            <span class="hint">政策执行以官方原文为准</span>
+          </div>
+          <div id="refBox" class="ref-list"></div>
+        </div>
+      </section>
+
+      <!-- 接入 -->
+      <section class="view" data-view="connect">
+        <div class="connect-grid" id="connectGrid"></div>
+        <div class="panel install-panel">
+          <div>
+            <h2>安装到手机</h2>
+            <p>这是 PWA：用手机浏览器打开本页 → 分享菜单 → “添加到主屏幕”，即可像 App 一样全屏使用（支持离线缓存外壳）。</p>
+          </div>
+          <button class="btn primary" id="installBtn" disabled>添加到主屏幕</button>
+        </div>
+        <div class="panel api-panel">
+          <h2>API 速查</h2>
+          <pre id="apiSnippet"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
